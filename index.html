@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DohuTalent - Sistema integral de gestión de talento humano</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: #ffffff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            color: var(--secondary);
+            font-size: 2.5rem;
+        }
+
+        .logo-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section - Updated with footer colors */
+        .hero {
+            padding: 150px 0 100px;
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(44, 62, 80, 0.9), rgba(52, 73, 94, 0.9));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 18px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            margin: 0 10px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            background: #c0392b;
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid white;
+        }
+
+        .cta-button.secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+
+        section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .feature-list {
+            text-align: left;
+            margin-top: 1rem;
+        }
+
+        .feature-list li {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            list-style-type: none;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Architecture Section - Updated with use cases colors */
+        .architecture {
+            background: #f0f7ff;
+            color: var(--text-dark);
+        }
+
+        .architecture .section-title h2 {
+            color: var(--primary);
+        }
+
+        .architecture .section-title p {
+            color: var(--text-light);
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .tech-item {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid #e1e8ed;
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary);
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .tech-item h4 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .tech-item p {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Database Schema */
+        .schema-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+            border: 1px solid #e1e8ed;
+        }
+
+        .schema-code {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 2.5rem;
+            border-radius: 10px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .code-keyword { color: #569cd6; font-weight: bold; }
+        .code-table { color: #4ec9b0; }
+        .code-column { color: #9cdcfe; }
+        .code-type { color: #4fc1ff; }
+        .code-comment { color: #6a9955; }
+        .code-string { color: #ce9178; }
+
+        .schema-explanation {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .schema-explanation h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .schema-explanation ul {
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* Installation Steps */
+        .steps {
+            display: grid;
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 2.5rem;
+            align-items: flex-start;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .step:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            background: var(--secondary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .step-content p {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .step-content ul {
+            color: var(--text-dark);
+            margin-left: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .step-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Use Cases */
+        .use-cases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .use-case {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .use-case h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .use-case p {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section li {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.7;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Additional Styles for Better Readability */
+        .highlight {
+            background: linear-gradient(120deg, #a8e6cf 0%, #dcedc1 100%);
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-users logo-icon"></i>
+                    <div>
+                        <h1>DohuTalent</h1>
+                        <div class="logo-subtitle">Sistema de gestión de talento humano</div>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#features">Características</a></li>
+                    <li><a href="#architecture">Arquitectura</a></li>
+                    <li><a href="#database">Base de datos</a></li>
+                    <li><a href="#usecases">Casos de uso</a></li>
+                    <li><a href="#installation">Instalación</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section - Updated with footer colors -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="fade-in">DohuTalent</h2>
+                <p class="fade-in">Sistema integral de gestión de talento humano</p>
+                <p class="hero-subtitle fade-in">Plataforma empresarial desarrollada con Spring Boot, PostgreSQL y arquitectura moderna para la gestión eficiente del capital humano</p>
+                <div class="fade-in">
+                    <a href="https://github.com/MayerlyPanteves/DohuTalent.git" class="cta-button">
+                        <i class="fab fa-github"></i> Ver Repositorio
+                    </a>
+                    <a href="#features" class="cta-button secondary">
+                        <i class="fas fa-play-circle"></i> Ver Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Características principales</h2>
+                <p>Sistema completo diseñado específicamente para las necesidades modernas de gestión del talento humano en organizaciones empresariales</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <i class="fas fa-user-shield feature-icon"></i>
+                    <h3>Gestión de usuarios y roles</h3>
+                    <p>Sistema robusto de control de acceso con cuatro roles específicos y permisos granulares</p>
+                    <ul class="feature-list">
+                        <li>Administrador (acceso completo al sistema)</li>
+                        <li>Contador (gestión básica de empleados)</li>
+                        <li>Asistente contable (gestión básica de empleados)</li>
+                        <li>Auxiliar de RH (gestión básica de empleados)</li>
+                        <li>Autenticación segura con encriptación BCrypt</li>
+                        <li>Bloqueo automático por intentos fallidos</li>
+                    </ul>
+                </div>
+                <div class="feature-card fade-in">
+                    <i class="fas fa-id-card feature-icon"></i>
+                    <h3>Gestión integral de empleados</h3>
+                    <p>Registro completo de información personal, laboral y financiera con estados activo/inactivo</p>
+                    <ul class="feature-list">
+                        <li>Información personal completa (nombres, identificación, contacto)</li>
+                        <li>Datos laborales (cargo, departamento, salario, tipo de contrato)</li>
+                        <li>Información financiera (cuenta bancaria, fondo de pensiones)</li>
+                        <li>Búsqueda avanzada por múltiples criterios</li>
+                        <li>Estados activo/inactivo con historial de cambios</li>
+                        <li>Fechas de contratación y actualizaciones automáticas</li>
+                    </ul>
+                </div>
+                <div class="feature-card fade-in">
+                    <i class="fas fa-file-pdf feature-icon"></i>
+                    <h3>Gestión documental digital</h3>
+                    <p>Almacenamiento seguro y organizado de documentos PDF asociados a cada empleado</p>
+                    <ul class="feature-list">
+                        <li>Soporte para documentos PDF con validación de formato</li>
+                        <li>Tipos de documentos predefinidos (cédula, contrato, certificados)</li>
+                        <li>Descarga segura de documentos autorizados</li>
+                        <li>Asociación automática con empleados correspondientes</li>
+                        <li>Control de versiones y historial de documentos</li>
+                        <li>Búsqueda y filtrado por tipo de documento</li>
+                    </ul>
+                </div>
+                <div class="feature-card fade-in">
+                    <i class="fas fa-chart-bar feature-icon"></i>
+                    <h3>Reportes y analytics avanzados</h3>
+                    <p>Generación de reportes personalizados con exportación a múltiples formatos</p>
+                    <ul class="feature-list">
+                        <li>Selección personalizada de campos a incluir</li>
+                        <li>Filtros avanzados por múltiples criterios</li>
+                        <li>Exportación a Excel y PDF con formatos profesionales</li>
+                        <li>Visualización en pantalla con opciones de paginación</li>
+                        <li>Reportes predefinidos para casos de uso comunes</li>
+                        <li>Configuración y guardado de plantillas de reportes</li>
+                    </ul>
+                </div>
+                <div class="feature-card fade-in">
+                    <i class="fas fa-shield-alt feature-icon"></i>
+                    <h3>Seguridad empresarial robusta</h3>
+                    <p>Arquitectura de seguridad multi-capa siguiendo estándares OWASP</p>
+                    <ul class="feature-list">
+                        <li>Encriptación de contraseñas con BCrypt</li>
+                        <li>Protección contra ataques CSRF y XSS</li>
+                        <li>Headers de seguridad configurados</li>
+                        <li>Auditoría completa de acciones del sistema</li>
+                        <li>Validación de entrada en backend y frontend</li>
+                        <li>Bloqueo automático tras intentos fallidos</li>
+                    </ul>
+                </div>
+                <div class="feature-card fade-in">
+                    <i class="fas fa-mobile-alt feature-icon"></i>
+                    <h3>Interfaz moderna y responsiva</h3>
+                    <p>Experiencia de usuario optimizada para diferentes dispositivos y navegadores</p>
+                    <ul class="feature-list">
+                        <li>Diseño adaptable para desktop, tablet y móvil</li>
+                        <li>Compatibilidad con navegadores modernos</li>
+                        <li>Interfaz intuitiva con flujos de trabajo optimizados</li>
+                        <li>Iconografía consistente y profesional</li>
+                        <li>Mensajes de confirmación para acciones críticas</li>
+                        <li>Feedback visual inmediato para todas las interacciones</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section - Updated with use cases colors -->
+    <section id="architecture" class="architecture">
+        <div class="container">
+            <div class="section-title">
+                <h2>Arquitectura tecnológica</h2>
+                <p>Stack moderno y escalable diseñado específicamente para aplicaciones empresariales de misión crítica</p>
+            </div>
+            <div class="tech-stack">
+                <div class="tech-item fade-in">
+                    <i class="fas fa-server fa-3x" style="color: var(--secondary); margin-bottom: 1rem;"></i>
+                    <h4>Backend - Spring Boot Enterprise</h4>
+                    <p><strong>Spring Boot 3.2.4</strong> con arquitectura MVC RESTful. <strong>Spring Security 6.2.3</strong> para autenticación y autorización. <strong>Spring Data JPA</strong> con Hibernate 6.4.4 para persistencia. Validación con Bean Validation 3.0.2 y manejo de transacciones ACID.</p>
+                </div>
+                <div class="tech-item fade-in">
+                    <i class="fas fa-database fa-3x" style="color: var(--secondary); margin-bottom: 1rem;"></i>
+                    <h4>Base de datos - PostgreSQL</h4>
+                    <p><strong>PostgreSQL 14+</strong> como sistema de gestión de base de datos relacional. Esquema normalizado con relaciones complejas. Índices optimizados para búsquedas frecuentes. Transacciones ACID y respaldos automáticos diarios.</p>
+                </div>
+                <div class="tech-item fade-in">
+                    <i class="fas fa-code fa-3x" style="color: var(--secondary); margin-bottom: 1rem;"></i>
+                    <h4>Frontend - Web Standards</h4>
+                    <p><strong>HTML5</strong> semántico, <strong>CSS3</strong> con Flexbox/Grid para layouts responsivos. <strong>JavaScript ES6+</strong> para interactividad. <strong>Font Awesome 6.0.0</strong> para iconografía. Compatibilidad con Chrome 90+, Firefox 88+, Edge 90+.</p>
+                </div>
+                <div class="tech-item fade-in">
+                    <i class="fas fa-shield-alt fa-3x" style="color: var(--secondary); margin-bottom: 1rem;"></i>
+                    <h4>Seguridad - Enterprise Grade</h4>
+                    <p><strong>Spring Security</strong> con autenticación basada en sesiones. <strong>BCrypt</strong> para encriptación de contraseñas. Protección <strong>CSRF</strong> habilitada. Headers de seguridad configurados (CSP, XSS Protection). Validación de entrada en backend.</p>
+                </div>
+            </div>
+
+            <div class="card fade-in" style="margin-top: 3rem; background: white; border-left: 4px solid var(--secondary);">
+                <h3 style="color: var(--primary);">Características de la Arquitectura</h3>
+                <p style="color: var(--text-dark);">La arquitectura de DohuTalent sigue el patrón MVC (Model-View-Controller) con separación clara de responsabilidades:</p>
+                <ul style="color: var(--text-dark); margin-top: 1rem;">
+                    <li><strong>Controladores RESTful:</strong> Manejan las peticiones HTTP y devuelven respuestas JSON</li>
+                    <li><strong>Servicios de negocio:</strong> Contienen la lógica de aplicación y reglas de negocio</li>
+                    <li><strong>Repositorios JPA:</strong> Gestionan el acceso a datos y operaciones CRUD</li>
+                    <li><strong>Entidades JPA:</strong> Representan las tablas de la base de datos como objetos Java</li>
+                    <li><strong>DTOs (Data Transfer Objects):</strong> Facilitan la transferencia de datos entre capas</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Section -->
+    <section id="database">
+        <div class="container">
+            <div class="section-title">
+                <h2>Modelo de base de datos</h2>
+                <p>Esquema relacional optimizado y normalizado para gestión eficiente de datos de talento humano</p>
+            </div>
+            
+            <div class="schema-container fade-in">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Esquema Principal - PostgreSQL</h3>
+                <div class="schema-code">
+                    <pre><code><span class="code-comment">-- Tabla de Usuarios del sistema</span>
+<span class="code-keyword">CREATE TABLE</span> <span class="code-table">usuarios</span> (
+    id <span class="code-type">SERIAL PRIMARY KEY</span>,
+    username <span class="code-type">VARCHAR(50) UNIQUE NOT NULL</span>,
+    password_hash <span class="code-type">VARCHAR(255) NOT NULL</span>,
+    primer_nombre <span class="code-type">VARCHAR(100) NOT NULL</span>,
+    segundo_nombre <span class="code-type">VARCHAR(100)</span>,
+    primer_apellido <span class="code-type">VARCHAR(100) NOT NULL</span>,
+    segundo_apellido <span class="code-type">VARCHAR(100)</span>,
+    email <span class="code-type">VARCHAR(255) UNIQUE NOT NULL</span>,
+    rol <span class="code-type">VARCHAR(20) NOT NULL</span> <span class="code-keyword">CHECK</span> (rol <span class="code-keyword">IN</span> (<span class="code-string">'ADMINISTRADOR'</span>, <span class="code-string">'CONTADOR'</span>, <span class="code-string">'ASISTENTE_CONTABLE'</span>, <span class="code-string">'AUXILIAR_RH'</span>)),
+    activo <span class="code-type">BOOLEAN DEFAULT TRUE</span>,
+    fecha_creacion <span class="code-type">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>,
+    fecha_ultimo_login <span class="code-type">TIMESTAMP</span>,
+    intentos_fallidos <span class="code-type">INTEGER DEFAULT 0</span>,
+    bloqueado <span class="code-type">BOOLEAN DEFAULT FALSE</span>
+);
+
+<span class="code-comment">-- Tabla de empleados (Información principal)</span>
+<span class="code-keyword">CREATE TABLE</span> <span class="code-table">empleados</span> (
+    id <span class="code-type">SERIAL PRIMARY KEY</span>,
+    tipo_documento <span class="code-type">VARCHAR(10) NOT NULL</span>,
+    identificacion <span class="code-type">VARCHAR(20) UNIQUE NOT NULL</span>,
+    primer_nombre <span class="code-type">VARCHAR(100) NOT NULL</span>,
+    segundo_nombre <span class="code-type">VARCHAR(100)</span>,
+    primer_apellido <span class="code-type">VARCHAR(100) NOT NULL</span>,
+    segundo_apellido <span class="code-type">VARCHAR(100)</span>,
+    fecha_nacimiento <span class="code-type">DATE NOT NULL</span>,
+    genero <span class="code-type">VARCHAR(10)</span> <span class="code-keyword">CHECK</span> (genero <span class="code-keyword">IN</span> (<span class="code-string">'MASCULINO'</span>, <span class="code-string">'FEMENINO'</span>, <span class="code-string">'OTRO'</span>)),
+    direccion <span class="code-type">TEXT</span>,
+    telefono <span class="code-type">VARCHAR(15)</span>,
+    email <span class="code-type">VARCHAR(255)</span>,
+    fecha_contratacion <span class="code-type">DATE NOT NULL</span>,
+    tipo_contrato <span class="code-type">VARCHAR(50)</span>,
+    cargo <span class="code-type">VARCHAR(100) NOT NULL</span>,
+    departamento <span class="code-type">VARCHAR(100)</span>,
+    salario <span class="code-type">DECIMAL(10,2)</span>,
+    fondo_pension <span class="code-type">VARCHAR(100)</span>,
+    cuenta_bancaria <span class="code-type">VARCHAR(50)</span>,
+    tipo_cuenta <span class="code-type">VARCHAR(20)</span>,
+    estado <span class="code-type">VARCHAR(10) DEFAULT 'ACTIVO'</span> <span class="code-keyword">CHECK</span> (estado <span class="code-keyword">IN</span> (<span class="code-string">'ACTIVO'</span>, <span class="code-string">'INACTIVO'</span>)),
+    fecha_creacion <span class="code-type">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>,
+    fecha_actualizacion <span class="code-type">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>
+);
+
+<span class="code-comment">-- Tabla de documentos digitales</span>
+<span class="code-keyword">CREATE TABLE</span> <span class="code-table">documentos</span> (
+    id <span class="code-type">SERIAL PRIMARY KEY</span>,
+    empleado_id <span class="code-type">INTEGER REFERENCES</span> empleados(id) <span class="code-keyword">ON DELETE CASCADE</span>,
+    tipo_documento <span class="code-type">VARCHAR(50) NOT NULL</span>,
+    nombre_archivo <span class="code-type">VARCHAR(255) NOT NULL</span>,
+    ruta_almacenamiento <span class="code-type">VARCHAR(500) NOT NULL</span>,
+    contenido_archivo <span class="code-type">BYTEA</span>,
+    fecha_subida <span class="code-type">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>,
+    usuario_subida <span class="code-type">INTEGER REFERENCES</span> usuarios(id)
+);
+
+<span class="code-comment">-- Tabla de auditoría del sistema</span>
+<span class="code-keyword">CREATE TABLE</span> <span class="code-table">auditoria</span> (
+    id <span class="code-type">SERIAL PRIMARY KEY</span>,
+    usuario_id <span class="code-type">INTEGER REFERENCES</span> usuarios(id),
+    accion <span class="code-type">VARCHAR(100) NOT NULL</span>,
+    tabla_afectada <span class="code-type">VARCHAR(50) NOT NULL</span>,
+    registro_id <span class="code-type">INTEGER</span>,
+    detalles <span class="code-type">TEXT</span>,
+    fecha_accion <span class="code-type">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>,
+    ip_address <span class="code-type">VARCHAR(45)</span>
+);</code></pre>
+                </div>
+                
+                <div class="schema-explanation">
+                    <h4>Características del esquema de base de datos</h4>
+                    <ul>
+                        <li><strong>Normalización:</strong> Esquema en tercera forma normal para evitar redundancias</li>
+                        <li><strong>Integridad Referencial:</strong> Claves foráneas con acciones CASCADE y RESTRICT</li>
+                        <li><strong>Constraints:</strong> Validaciones a nivel de base de datos con CHECK constraints</li>
+                        <li><strong>Índices Optimizados:</strong> Índices en campos de búsqueda frecuente para mejor rendimiento</li>
+                        <li><strong>Auditoría:</strong> Tabla dedicada para tracking completo de todas las acciones del sistema</li>
+                        <li><strong>Seguridad:</strong> Contraseñas encriptadas y control de intentos fallidos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section id="usecases" style="background: #f0f7ff;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Casos de uso y flujos de trabajo</h2>
+                <p>Escenarios específicos donde DohuTalent optimiza los procesos de gestión de talento humano</p>
+            </div>
+            
+            <div class="use-cases">
+                <div class="use-case fade-in">
+                    <i class="fas fa-user-plus fa-2x" style="color: var(--secondary); margin-bottom: 1rem;"></i>
+                    <h4>Contratación de nuevo empleado</h4>
+                    <p>Flujo completo desde la creación del registro hasta la carga de documentos. Incluye validación de información, asignación de cargo y configuración de datos financieros.</p>
+                </div>
+                <div class="use-case fade-in">
+                    <i class="fas fa-file-invoice-dollar fa-2x" style="color: var(--success); margin-bottom: 1rem;"></i>
+                    <h4>Generación de nómina</h4>
+                    <p>Exportación de información salarial y contractual para procesos de nómina. Filtros por departamento, tipo de contrato y estado del empleado.</p>
+                </div>
+                <div class="use-case fade-in">
+                    <i class="fas fa-chart-line fa-2x" style="color: var(--accent); margin-bottom: 1rem;"></i>
+                    <h4>Reportes de gestión</h4>
+                    <p>Creación de reportes personalizados para toma de decisiones. Métricas de rotación, distribución por departamentos y análisis de contrataciones.</p>
+                </div>
+                <div class="use-case fade-in">
+                    <i class="fas fa-user-clock fa-2x" style="color: var(--warning); margin-bottom: 1rem;"></i>
+                    <h4>Gestión de ausencias</h4>
+                    <p>Registro y seguimiento de incapacidades, vacaciones y permisos. Integración con documentos digitales para justificantes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Section -->
+    <section id="installation">
+        <div class="container">
+            <div class="section-title">
+                <h2>Instalación y configuración</h2>
+                <p>Guía completa paso a paso para implementar DohuTalent en su entorno empresarial</p>
+            </div>
+            <div class="steps">
+                <div class="step fade-in">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Prerrequisitos del sistema</h3>
+                        <p>Configuración del entorno de servidor y dependencias necesarias</p>
+                        <ul>
+                            <li><strong>Java Development Kit 17 o superior:</strong> OpenJDK o Oracle JDK</li>
+                            <li><strong>PostgreSQL 14+:</strong> Con al menos 50GB de espacio en disco</li>
+                            <li><strong>Servidor de aplicaciones:</strong> Apache Tomcat 9+ o contenedor similar</li>
+                            <li><strong>Memoria RAM:</strong> Mínimo 8GB (recomendado 16GB para entornos productivos)</li>
+                            <li><strong>Sistema operativo:</strong> Windows Server 2019+, Linux Ubuntu 20.04+ o CentOS 8+</li>
+                            <li><strong>Red:</strong> Acceso a red corporativa, puertos 8080 (aplicación) y 5432 (base de datos)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Configuración de base de datos</h3>
+                        <p>Preparación de la base de datos PostgreSQL y configuración de conexiones</p>
+                        <ul>
+                            <li>Crear base de datos: <code>CREATE DATABASE dohutalent_db;</code></li>
+                            <li>Ejecutar script de esquema: <code>psql -d dohutalent_db -f schema.sql</code></li>
+                            <li>Crear usuario dedicado con permisos apropiados</li>
+                            <li>Configurar conexión en <code>application.properties</code>:
+                                <pre>spring.datasource.url=jdbc:postgresql://localhost:5432/dohutalent_db
+spring.datasource.username=tu_usuario
+spring.datasource.password=tu_contraseña</pre>
+                            </li>
+                            <li>Establecer índices de optimización para consultas frecuentes</li>
+                            <li>Configurar respaldo automático diario</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Despliegue backend Spring Boot</h3>
+                        <p>Compilación y despliegue de la aplicación Java en el servidor</p>
+                        <ul>
+                            <li>Clonar repositorio: <code>git clone https://github.com/MayerlyPanteves/DohuTalent.git</code></li>
+                            <li>Navegar al directorio backend: <code>cd DohuTalent/backend</code></li>
+                            <li>Compilar con Maven: <code>mvn clean install -DskipTests</code></li>
+                            <li>Configurar variables de entorno para producción</li>
+                            <li>Desplegar archivo WAR en servidor Tomcat</li>
+                            <li>Verificar logs de aplicación para errores de inicio</li>
+                            <li>Configurar reverse proxy con Nginx/Apache si es necesario</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Configuración frontend y acceso</h3>
+                        <p>Implementación de la interfaz web y configuración de acceso seguro</p>
+                        <ul>
+                            <li>Configurar rutas de API en archivos JavaScript frontend</li>
+                            <li>Establecer certificado SSL/TLS para conexiones HTTPS</li>
+                            <li>Configurar balanceador de carga para alta disponibilidad</li>
+                            <li>Realizar pruebas de funcionalidad completa</li>
+                            <li>Crear usuarios iniciales del sistema</li>
+                            <li>Configurar políticas de respaldo y recuperación ante desastres</li>
+                            <li>Documentar procedimientos operativos para el equipo de TI</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>DohuTalent</h4>
+                    <p>Sistema empresarial de gestión de talento humano desarrollado con tecnologías modernas y estándares de seguridad empresarial. Diseñado específicamente para optimizar los procesos de recursos humanos en organizaciones medianas y grandes.</p>
+                    <p><i class="fas fa-calendar-alt"></i> <strong>Fecha de desarrollo:</strong> Marzo - Abril 2025</p>
+                    <p><i class="fas fa-code-branch"></i> <strong>Versión actual:</strong> 1.0 Estable</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces rápidos</h4>
+                    <ul>
+                        <li><a href="#features"><i class="fas fa-arrow-right"></i> Características principales</a></li>
+                        <li><a href="#architecture"><i class="fas fa-arrow-right"></i> Arquitectura tecnológica</a></li>
+                        <li><a href="#database"><i class="fas fa-arrow-right"></i> Modelo de base de datos</a></li>
+                        <li><a href="#usecases"><i class="fas fa-arrow-right"></i> Casos de Uso</a></li>
+                        <li><a href="#installation"><i class="fas fa-arrow-right"></i> Guía de instalación</a></li>
+                        <li><a href="https://github.com/MayerlyPanteves/DohuTalent.git"><i class="fab fa-github"></i> Repositorio GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Información de contacto</h4>
+                    <p><i class="fas fa-user"></i> <strong>Desarrolladora:</strong> Mayerly Panteves Duran</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DohuTalent - Sistema de gestión de talento humano. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .tech-item, .step, .schema-container, .use-case').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header background on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+</html>
